@@ -22,22 +22,26 @@ export function FooterBar() {
       </div>
 
       {/* Version & Credits Footer */}
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6 py-3.5 text-xs text-slate-400">
-        <a
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-medium text-slate-200 transition-colors hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
-        >
-          <GitHubIcon className="h-4 w-4" />
-          <span>GitHub</span>
-        </a>
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-2 px-6 py-3.5 text-xs italic text-slate-400 sm:grid-cols-3">
+        <div className="flex justify-center sm:justify-start">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-slate-200 transition-colors hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          >
+            <GitHubIcon className="h-4 w-4 shrink-0" />
+            <span>GitHub</span>
+          </a>
+        </div>
 
-        <span aria-hidden="true" className="text-slate-600">·</span>
+        <div className="text-center">
+          Versione {APP_VERSION} - Realizzata il {BUILD_DATE}
+        </div>
 
-        <span className="italic text-slate-400">
-          Versione {APP_VERSION} Realizzato il {BUILD_DATE} Made by Ancucchi
-        </span>
+        <div className="text-center sm:text-right">
+          Made by Ancucchi
+        </div>
       </div>
     </footer>
   );

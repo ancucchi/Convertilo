@@ -1,8 +1,21 @@
 # Convertilo
 
-**Convertilo** (Versione `1.1`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
+**Convertilo** (Versione `1.4`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
 
 L'applicazione è sviluppata per operare al **100% offline** su server web locali (come **Windows 11 IIS**) su protocollo **HTTP standard** (senza necessità di HTTPS né di intestazioni `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` o `SharedArrayBuffer`).
+
+---
+
+## Screenshot dell'Interfaccia
+
+### 1. Schermata iniziale (Caricamento file)
+![Schermata iniziale di Convertilo con zona drag-and-drop e barra scorciatoie](docs/screenshots/01-schermata-iniziale.png)
+
+### 2. Editor NLE, timeline con keyframe e marcatori IN / OUT
+![Editor video Convertilo con timeline interattiva, tacche dei keyframe e selezione IN-OUT](docs/screenshots/02-editor-timeline-keyframe.png)
+
+### 3. Esportazione completata e sessione multi-taglio
+![Esportazione completata con barra di avanzamento, log locale FFmpeg e file mantenuto aperto](docs/screenshots/03-esportazione-completata.png)
 
 ---
 
@@ -12,6 +25,7 @@ L'applicazione è sviluppata per operare al **100% offline** su server web local
 - **Compatibilità HTTP senza SharedArrayBuffer:** Utilizza il core **single-thread** di `@ffmpeg/core`, garantendo la piena compatibilità con server IIS su reti locali `http://`.
 - **Ispezione Contenitore e Keyframe (`MP4Box.js`):** Analisi rapida degli atomi `moov` e `stss` dei file `.MOV` e `.MP4` per estrarre risoluzione, codec, durata, frame rate effettivo (FPS) e la mappa esatta di tutti i keyframe (I-frame).
 - **Timeline NLE Interattiva:** Scrubbing continuo, indicatori visivi dei keyframe lungo la traccia, avanzamento al singolo fotogramma, salto immediato al keyframe precedente o successivo e maniglie trascinabili per impostare **Punto IN (Inizio)** e **Punto OUT (Fine)**.
+- **Sessione Multi-Taglio Persistente:** Al termine di qualsiasi salvataggio la pagina non viene resettata: il video sorgente rimane aperto con anteprima, timeline e marcatori pronti per estrarre ulteriori segmenti o esportare in altri formati senza dover ricaricare il file.
 - **Tre Modalità di Esportazione Dedicate:**
   1. **Salva tutto in MP4/H264:** Converte l'intero video in MP4 H.264 ad altissima qualità visivamente lossless.
   2. **Salva selezione (IN-OUT) in MP4/H264:** Ritaglia esattamente tra i marcatori IN e OUT ed esporta in MP4 H.264 master.
@@ -75,16 +89,18 @@ Convertilo/
     └── mp4box.all.mjs         # Libreria locale MP4Box.js
 ```
 
-### 3. Configurazione IIS (`web.config`)
-Il file `web.config` incluso nella root dell'applicazione registra automaticamente i tipi MIME indispensabili su IIS:
+### 3. Configurazione IIS (`web.config`) e Domini di Secondo Livello HTTP-Only
+Convertilo utilizza esclusivamente percorsi relativi (`./assets/...`, `./libs/...`) e normalizza automaticamente lo slash finale negli URL di directory: può quindi essere pubblicato senza alcuna modifica sia nella root del server sia in **sottocartelle o applicazioni virtuali annidate su solo protocollo HTTP** (ad esempio `http://serverweb/webapp/convertilo/` oppure `http://serverweb/webapp/convertilo`).
+
+Il file `web.config` incluso nella root dell'applicazione registra in modo sicuro (con `<remove>` preventivo per evitare conflitti di ereditarietà `500.19` nei siti IIS annidati) i tipi MIME indispensabili:
 - `.wasm` → `application/wasm`
 - `.mjs` → `application/javascript`
 - `.mov` → `video/quicktime`
 - `.mp4` → `video/mp4`
 - `.json` → `application/json`
 
-È sufficiente creare un nuovo sito o un'applicazione virtuale in **Gestione IIS**, puntare alla cartella contenente `index.html` e `web.config`, e aprire l'URL locale (es. `http://localhost/Convertilo` o `http://server-locale/Convertilo`) in Microsoft Edge o Google Chrome.
+È sufficiente copiare il contenuto di `dist/` nella sottocartella desiderata (es. `C:\inetpub\wwwroot\webapp\convertilo\`) in **Gestione IIS**, e aprire l'URL locale (es. `http://serverweb/webapp/convertilo/`) in Microsoft Edge o Google Chrome. Nota: su origini HTTP non-localhost, i browser limitano `showSaveFilePicker()`, pertanto Convertilo attiva automaticamente il salvataggio diretto tramite download standard.
 
 ---
 
-*Versione 1.1 — Realizzato il 3 dicembre 2026 — Made by Ancucchi*
+*Versione 1.4 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*

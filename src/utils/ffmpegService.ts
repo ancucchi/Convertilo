@@ -2,6 +2,7 @@ import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { toBlobURL } from "@ffmpeg/util";
 import { FFMPEG_CORE_LOCAL_PATH, FFMPEG_WASM_LOCAL_PATH } from "../constants";
 import type { ExportMode } from "../types/video";
+import { resolveLocalAssetUrl } from "./baseUrl";
 import { buildExportFilename, buildFfmpegArgs, splitFileName } from "./ffmpegCommands";
 
 export interface RunExportCallbacks {
@@ -29,8 +30,9 @@ async function ensureLocalFfmpegLoaded(
   const instance = new FFmpeg();
 
   if (!loadedCoreUrls) {
-    const coreHref = new URL(FFMPEG_CORE_LOCAL_PATH, window.location.href).href;
-    const wasmHref = new URL(FFMPEG_WASM_LOCAL_PATH, window.location.href).href;
+    const baseHref = document.baseURI || window.location.href;
+    const coreHref = resolveLocalAssetUrl(FFMPEG_CORE_LOCAL_PATH, baseHref);
+    const wasmHref = resolveLocalAssetUrl(FFMPEG_WASM_LOCAL_PATH, baseHref);
     onLog(`Caricamento librerie locali offline: ${FFMPEG_CORE_LOCAL_PATH}`);
 
     const [coreURL, wasmURL] = await Promise.all([
