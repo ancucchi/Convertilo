@@ -94,7 +94,7 @@ export async function runFfmpegExport(
   const { ext } = splitFileName(file.name);
   const safeInputExt = ext === "mov" ? "mov" : "mp4";
   const inputVirtualName = `input_source.${safeInputExt}`;
-  const descriptor = buildExportFilename(file.name, mode);
+  const descriptor = buildExportFilename(file.name, mode, inTime, outTime);
   const outputVirtualName = `output_result.${descriptor.extension}`;
 
   try {

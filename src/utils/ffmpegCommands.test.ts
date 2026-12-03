@@ -2,24 +2,24 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildExportFilename, buildFfmpegArgs } from "./ffmpegCommands";
 
-test("buildExportFilename preserves original extension only for lossless trim", () => {
-  assert.deepEqual(buildExportFilename("IMG_1234.MOV", "full-h264"), {
-    filename: "IMG_1234_H264.mp4",
+test("buildExportFilename generates requested naming patterns and preserves original extension only for lossless trim", () => {
+  assert.deepEqual(buildExportFilename("IMG_1234.MOV", "full-h264", 0, 10), {
+    filename: "IMG_1234_converted.mp4",
     extension: "mp4",
     mimeType: "video/mp4",
   });
-  assert.deepEqual(buildExportFilename("IMG_1234.MOV", "trim-h264"), {
-    filename: "IMG_1234_selezione_H264.mp4",
+  assert.deepEqual(buildExportFilename("IMG_1234.MOV", "trim-h264", 1.5, 5.25), {
+    filename: "IMG_1234_recoded_and_cutted_from_(00-00-01.500)_to_(00-00-05.250).mp4",
     extension: "mp4",
     mimeType: "video/mp4",
   });
-  assert.deepEqual(buildExportFilename("IMG_1234.MOV", "trim-lossless"), {
-    filename: "IMG_1234_selezione_originale.mov",
+  assert.deepEqual(buildExportFilename("IMG_1234.MOV", "trim-lossless", 1.5, 5.25), {
+    filename: "IMG_1234_cutted_from_(00-00-01.500)_to_(00-00-05.250).mov",
     extension: "mov",
     mimeType: "video/quicktime",
   });
-  assert.deepEqual(buildExportFilename("clip.mp4", "trim-lossless"), {
-    filename: "clip_selezione_originale.mp4",
+  assert.deepEqual(buildExportFilename("clip.mp4", "trim-lossless", 0, 3), {
+    filename: "clip_cutted_from_(00-00-00.000)_to_(00-00-03.000).mp4",
     extension: "mp4",
     mimeType: "video/mp4",
   });

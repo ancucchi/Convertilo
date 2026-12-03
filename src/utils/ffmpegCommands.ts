@@ -1,4 +1,5 @@
 import type { ExportMode } from "../types/video";
+import { formatTimecode } from "./timecode";
 
 export interface ExportFileDescriptor {
   filename: string;
@@ -17,26 +18,37 @@ export function splitFileName(fileName: string): { stem: string; ext: string } {
   };
 }
 
-export function buildExportFilename(originalName: string, mode: ExportMode): ExportFileDescriptor {
+export function formatFilenameTime(seconds: number): string {
+  return formatTimecode(seconds).replace(/:/g, "-");
+}
+
+export function buildExportFilename(
+  originalName: string,
+  mode: ExportMode,
+  inTime = 0,
+  outTime = 0
+): ExportFileDescriptor {
   const { stem, ext } = splitFileName(originalName);
   const safeExt = ext === "mov" ? "mov" : "mp4";
+  const inLabel = formatFilenameTime(inTime);
+  const outLabel = formatFilenameTime(outTime);
 
   switch (mode) {
     case "full-h264":
       return {
-        filename: `${stem}_H264.mp4`,
+        filename: `${stem}_converted.mp4`,
         extension: "mp4",
         mimeType: "video/mp4",
       };
     case "trim-h264":
       return {
-        filename: `${stem}_selezione_H264.mp4`,
+        filename: `${stem}_recoded_and_cutted_from_(${inLabel})_to_(${outLabel}).mp4`,
         extension: "mp4",
         mimeType: "video/mp4",
       };
     case "trim-lossless":
       return {
-        filename: `${stem}_selezione_originale.${safeExt}`,
+        filename: `${stem}_cutted_from_(${inLabel})_to_(${outLabel}).${safeExt}`,
         extension: safeExt,
         mimeType: safeExt === "mov" ? "video/quicktime" : "video/mp4",
       };

@@ -1,6 +1,6 @@
 # Convertilo
 
-**Convertilo** (Versione `1.4`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
+**Convertilo** (Versione `1.6`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
 
 L'applicazione è sviluppata per operare al **100% offline** su server web locali (come **Windows 11 IIS**) su protocollo **HTTP standard** (senza necessità di HTTPS né di intestazioni `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` o `SharedArrayBuffer`).
 
@@ -26,10 +26,10 @@ L'applicazione è sviluppata per operare al **100% offline** su server web local
 - **Ispezione Contenitore e Keyframe (`MP4Box.js`):** Analisi rapida degli atomi `moov` e `stss` dei file `.MOV` e `.MP4` per estrarre risoluzione, codec, durata, frame rate effettivo (FPS) e la mappa esatta di tutti i keyframe (I-frame).
 - **Timeline NLE Interattiva:** Scrubbing continuo, indicatori visivi dei keyframe lungo la traccia, avanzamento al singolo fotogramma, salto immediato al keyframe precedente o successivo e maniglie trascinabili per impostare **Punto IN (Inizio)** e **Punto OUT (Fine)**.
 - **Sessione Multi-Taglio Persistente:** Al termine di qualsiasi salvataggio la pagina non viene resettata: il video sorgente rimane aperto con anteprima, timeline e marcatori pronti per estrarre ulteriori segmenti o esportare in altri formati senza dover ricaricare il file.
-- **Tre Modalità di Esportazione Dedicate:**
-  1. **Salva tutto in MP4/H264:** Converte l'intero video in MP4 H.264 ad altissima qualità visivamente lossless.
-  2. **Salva selezione (IN-OUT) in MP4/H264:** Ritaglia esattamente tra i marcatori IN e OUT ed esporta in MP4 H.264 master.
-  3. **Salva selezione (IN-OUT) formato originale (Senza perdite):** Esegue un taglio istantaneo tramite copia diretta del flusso (`-c copy`), mantenendo invariato il contenitore originale (`.MOV` o `.MP4`) e senza alcuna ricodifica.
+- **Tre Modalità di Esportazione Dedicate (con rinomina automatica):**
+  1. **Salva tutto in MP4/H264:** Converte l'intero video in MP4 H.264 ad altissima qualità visivamente lossless → `nome_file_originario_converted.mp4`.
+  2. **Salva selezione (IN-OUT) in MP4/H264:** Ritaglia esattamente tra i marcatori IN e OUT ed esporta in MP4 H.264 master → `nome_file_originario_recoded_and_cutted_from_(IN time)_to_(out time).mp4`.
+  3. **Salva selezione (IN-OUT) formato originale (Senza perdite):** Esegue un taglio istantaneo tramite copia diretta del flusso (`-c copy`), mantenendo invariato il contenitore originale (`.MOV` o `.MP4`) senza alcuna ricodifica → `nome_file_originario_cutted_from_(IN time)_to_(out time).(estensione originale)` (con timecode formattati in `HH-MM-SS.mmm` compatibili con Windows/macOS/Linux).
 - **Finestra "Salva con nome" nativa:** Integrazione con l'API `window.showSaveFilePicker()` per scegliere direttamente la cartella e il nome del file di destinazione, con fallback automatico al download standard (`<a download>`) se il browser limita l'API su connessioni HTTP.
 
 ---
@@ -103,4 +103,4 @@ Il file `web.config` incluso nella root dell'applicazione registra in modo sicur
 
 ---
 
-*Versione 1.4 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*
+*Versione 1.6 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*

@@ -1,4 +1,4 @@
-export const APP_VERSION = "1.4";
+export const APP_VERSION = "1.6";
 export const BUILD_DATE = "3 dicembre 2026";
 export const GITHUB_URL = "https://github.com/ancucchi/Convertilo";
 

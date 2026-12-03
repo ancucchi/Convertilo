@@ -284,7 +284,7 @@ export default function App() {
   const handleExport = async (mode: ExportMode) => {
     if (!videoFile || !metadata || isBusy) return;
 
-    const descriptor = buildExportFilename(videoFile.name, mode);
+    const descriptor = buildExportFilename(videoFile.name, mode, inPoint, outPoint);
     const saveTarget = await prepareSaveLocation(
       descriptor.filename,
       descriptor.extension,
