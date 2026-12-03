@@ -1,0 +1,6 @@
+{
+  "name": "Convertilo",
+  "description": "Editor e convertitore video offline nel browser per file iPhone .MOV e .MP4 con taglio preciso ai keyframe e massima qualità H.264 o copia senza perdite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

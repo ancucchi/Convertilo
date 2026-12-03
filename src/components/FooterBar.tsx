@@ -1,0 +1,44 @@
+import { APP_VERSION, BUILD_DATE, GITHUB_URL, KEYBOARD_SHORTCUTS } from "../constants";
+import { GitHubIcon } from "./Icons";
+
+export function FooterBar() {
+  return (
+    <footer className="mt-auto border-t border-[#262C38] bg-[#101319]">
+      {/* Dedicated Keyboard Shortcuts Bar */}
+      <div
+        aria-label="Scorciatoie da tastiera"
+        className="border-b border-[#1E232E] bg-[#0E1117] px-6 py-2.5"
+      >
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+          {KEYBOARD_SHORTCUTS.map((item) => (
+            <div key={item.keys} className="flex items-center gap-2 whitespace-nowrap">
+              <kbd className="rounded border border-[#2F3748] bg-[#171B24] px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
+                {item.keys}
+              </kbd>
+              <span>{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Version & Credits Footer */}
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6 py-3.5 text-xs text-slate-400">
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 font-medium text-slate-200 transition-colors hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+        >
+          <GitHubIcon className="h-4 w-4" />
+          <span>GitHub</span>
+        </a>
+
+        <span aria-hidden="true" className="text-slate-600">·</span>
+
+        <span className="italic text-slate-400">
+          Versione {APP_VERSION} Realizzato il {BUILD_DATE} Made by Ancucchi
+        </span>
+      </div>
+    </footer>
+  );
+}
