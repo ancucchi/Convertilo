@@ -1,8 +1,10 @@
 # Convertilo
 
-**Convertilo** (Versione `1.6`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
+**Convertilo** (Versione `1.8`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
 
 L'applicazione è sviluppata per operare al **100% offline** su server web locali (come **Windows 11 IIS**) su protocollo **HTTP standard** (senza necessità di HTTPS né di intestazioni `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` o `SharedArrayBuffer`).
+
+**Attenzione: tutto viene elaborato interamente in locale nel browser sul dispositivo dell'utente (in modalità single-thread, senza alcun server remoto) e, di conseguenza, l'elaborazione sarà lenta (in particolare nella ricodifica H.264 ad alta qualità).**
 
 ---
 
@@ -30,6 +32,7 @@ L'applicazione è sviluppata per operare al **100% offline** su server web local
   1. **Salva tutto in MP4/H264:** Converte l'intero video in MP4 H.264 ad altissima qualità visivamente lossless → `nome_file_originario_converted.mp4`.
   2. **Salva selezione (IN-OUT) in MP4/H264:** Ritaglia esattamente tra i marcatori IN e OUT ed esporta in MP4 H.264 master → `nome_file_originario_recoded_and_cutted_from_(IN time)_to_(out time).mp4`.
   3. **Salva selezione (IN-OUT) formato originale (Senza perdite):** Esegue un taglio istantaneo tramite copia diretta del flusso (`-c copy`), mantenendo invariato il contenitore originale (`.MOV` o `.MP4`) senza alcuna ricodifica → `nome_file_originario_cutted_from_(IN time)_to_(out time).(estensione originale)` (con timecode formattati in `HH-MM-SS.mmm` compatibili con Windows/macOS/Linux).
+- **Guida Offline Integrata (`Help`):** Il pulsante **Help** in alto a destra apre in una nuova scheda del browser una copia locale formattata del `README.md` comprensiva degli screenshot e delle istruzioni operative, funzionante al 100% anche offline.
 - **Finestra "Salva con nome" nativa:** Integrazione con l'API `window.showSaveFilePicker()` per scegliere direttamente la cartella e il nome del file di destinazione, con fallback automatico al download standard (`<a download>`) se il browser limita l'API su connessioni HTTP.
 
 ---
@@ -83,6 +86,8 @@ Convertilo/
 ├── assets/
 │   ├── index-*.js             # Bundle applicazione React + MP4Box + FFmpeg wrapper
 │   └── index-*.css            # Fogli di stile compilati localmente
+├── docs/
+│   └── screenshots/           # Screenshot locali usati anche dalla pagina Help
 └── libs/
     ├── ffmpeg-core.js         # Core JavaScript single-thread di @ffmpeg/core
     ├── ffmpeg-core.wasm       # Binario WebAssembly di FFmpeg (~31 MB)
@@ -103,4 +108,4 @@ Il file `web.config` incluso nella root dell'applicazione registra in modo sicur
 
 ---
 
-*Versione 1.6 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*
+*Versione 1.8 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*

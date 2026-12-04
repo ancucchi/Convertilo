@@ -4,6 +4,7 @@ import { DropZone } from "./components/DropZone";
 import { ExportActions } from "./components/ExportActions";
 import { FooterBar } from "./components/FooterBar";
 import { Header } from "./components/Header";
+import { HelpView } from "./components/HelpView";
 import { AlertIcon, PlayIcon } from "./components/Icons";
 import { TransportControls } from "./components/TransportControls";
 import { VideoTimeline } from "./components/VideoTimeline";
@@ -38,6 +39,10 @@ const INITIAL_PROCESSING: ProcessingState = {
 };
 
 export default function App() {
+  const isHelpMode =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("help") === "1";
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -367,6 +372,25 @@ export default function App() {
   };
 
   const selectionValid = Boolean(metadata && outPoint - inPoint > 0.01);
+
+  if (isHelpMode) {
+    return (
+      <div className="flex min-h-screen flex-col bg-[#0B0D11] text-slate-100">
+        <Header
+          metadata={null}
+          isProcessing={false}
+          isHelpMode
+          onOpenFilePicker={handleOpenFilePicker}
+        />
+
+        <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-6 py-6">
+          <HelpView />
+        </main>
+
+        <FooterBar showShortcuts={false} />
+      </div>
+    );
+  }
 
   return (
     <div

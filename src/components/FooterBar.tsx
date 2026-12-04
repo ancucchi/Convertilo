@@ -1,25 +1,31 @@
 import { APP_VERSION, BUILD_DATE, GITHUB_URL, KEYBOARD_SHORTCUTS } from "../constants";
 import { GitHubIcon } from "./Icons";
 
-export function FooterBar() {
+interface FooterBarProps {
+  showShortcuts?: boolean;
+}
+
+export function FooterBar({ showShortcuts = true }: FooterBarProps) {
   return (
     <footer className="mt-auto border-t border-[#262C38] bg-[#101319]">
       {/* Dedicated Keyboard Shortcuts Bar */}
-      <div
-        aria-label="Scorciatoie da tastiera"
-        className="border-b border-[#1E232E] bg-[#0E1117] px-6 py-2.5"
-      >
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
-          {KEYBOARD_SHORTCUTS.map((item) => (
-            <div key={item.keys} className="flex items-center gap-2 whitespace-nowrap">
-              <kbd className="rounded border border-[#2F3748] bg-[#171B24] px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
-                {item.keys}
-              </kbd>
-              <span>{item.label}</span>
-            </div>
-          ))}
+      {showShortcuts && (
+        <div
+          aria-label="Scorciatoie da tastiera"
+          className="border-b border-[#1E232E] bg-[#0E1117] px-6 py-2.5"
+        >
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+            {KEYBOARD_SHORTCUTS.map((item) => (
+              <div key={item.keys} className="flex items-center gap-2 whitespace-nowrap">
+                <kbd className="rounded border border-[#2F3748] bg-[#171B24] px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
+                  {item.keys}
+                </kbd>
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Version & Credits Footer */}
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-2 px-6 py-3.5 text-xs italic text-slate-400 sm:grid-cols-3">
