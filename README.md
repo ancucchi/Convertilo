@@ -1,6 +1,6 @@
 # Convertilo
 
-**Convertilo** (Versione `1.8`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
+**Convertilo** (Versione `1.9`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
 
 L'applicazione è sviluppata per operare al **100% offline** su server web locali (come **Windows 11 IIS**) su protocollo **HTTP standard** (senza necessità di HTTPS né di intestazioni `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` o `SharedArrayBuffer`).
 
@@ -108,4 +108,4 @@ Il file `web.config` incluso nella root dell'applicazione registra in modo sicur
 
 ---
 
-*Versione 1.8 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*
+*Versione 1.9 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*
