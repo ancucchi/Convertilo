@@ -1,6 +1,6 @@
 # Convertilo
 
-**Convertilo** (Versione `2.2`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
+**Convertilo** (Versione `2.3`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
 
 L'applicazione è sviluppata per operare al **100% offline** su server web locali (come **Windows 11 IIS**) su protocollo **HTTP standard** (senza necessità di HTTPS né di intestazioni `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` o `SharedArrayBuffer`).
 
@@ -82,7 +82,8 @@ Copiare l'intero contenuto della cartella `dist/` nella directory del sito IIS (
 ```text
 Convertilo/
 ├── index.html
-├── web.config                 # Configurazione MIME IIS (.wasm, .mjs, .mov, .mp4)
+├── favicon.svg                # Icona SVG locale con percorso relativo (./favicon.svg)
+├── web.config                 # Configurazione MIME IIS (.wasm, .mjs, .bin, .svg, .mov, .mp4)
 ├── assets/
 │   ├── index-*.js             # Bundle applicazione React + MP4Box + FFmpeg wrapper
 │   └── index-*.css            # Fogli di stile compilati localmente
@@ -109,4 +110,4 @@ Il file `web.config` incluso nella root dell'applicazione registra esclusivament
 
 ---
 
-*Versione 2.2 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*
+*Versione 2.3 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*
