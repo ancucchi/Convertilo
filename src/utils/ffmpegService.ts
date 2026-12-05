@@ -4,6 +4,7 @@ import { FFMPEG_CORE_LOCAL_PATH, FFMPEG_WASM_LOCAL_PATH } from "../constants";
 import type { ExportMode } from "../types/video";
 import { resolveLocalAssetUrl } from "./baseUrl";
 import { buildExportFilename, buildFfmpegArgs, splitFileName } from "./ffmpegCommands";
+import { loadLocalWasmBlobUrl } from "./wasmLoader";
 
 export interface RunExportCallbacks {
   onStatus: (status: "loading-engine" | "writing-input" | "processing", message: string) => void;
@@ -33,11 +34,11 @@ async function ensureLocalFfmpegLoaded(
     const baseHref = document.baseURI || window.location.href;
     const coreHref = resolveLocalAssetUrl(FFMPEG_CORE_LOCAL_PATH, baseHref);
     const wasmHref = resolveLocalAssetUrl(FFMPEG_WASM_LOCAL_PATH, baseHref);
-    onLog(`Caricamento librerie locali offline: ${FFMPEG_CORE_LOCAL_PATH}`);
+    onLog(`Caricamento librerie locali offline: ${FFMPEG_CORE_LOCAL_PATH}, ${FFMPEG_WASM_LOCAL_PATH}`);
 
     const [coreURL, wasmURL] = await Promise.all([
       toBlobURL(coreHref, "text/javascript"),
-      toBlobURL(wasmHref, "application/wasm"),
+      loadLocalWasmBlobUrl(wasmHref),
     ]);
     loadedCoreUrls = { coreURL, wasmURL };
   }

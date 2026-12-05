@@ -1,6 +1,6 @@
 # Convertilo
 
-**Convertilo** (Versione `2.0`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
+**Convertilo** (Versione `2.2`) è un'applicazione web single-page progettata per ispezionare, tagliare con precisione ai fotogrammi chiave (keyframe) e convertire file video registrati con iPhone (`.MOV` e `.MP4`, inclusi flussi **HEVC / H.265**, **H.264** e **Apple ProRes**) direttamente all'interno del browser, senza inviare alcun file verso server esterni.
 
 L'applicazione è sviluppata per operare al **100% offline** su server web locali (come **Windows 11 IIS**) su protocollo **HTTP standard** (senza necessità di HTTPS né di intestazioni `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` o `SharedArrayBuffer`).
 
@@ -90,14 +90,15 @@ Convertilo/
 │   └── screenshots/           # Screenshot locali usati anche dalla pagina Help
 └── libs/
     ├── ffmpeg-core.js         # Core JavaScript single-thread di @ffmpeg/core
-    ├── ffmpeg-core.wasm       # Binario WebAssembly di FFmpeg (~31 MB)
+    ├── ffmpeg-core.wasm.bin   # Binario WebAssembly FFmpeg compresso (~9,8 MiB, decompresso in RAM)
     └── mp4box.all.mjs         # Libreria locale MP4Box.js
 ```
 
-### 3. Configurazione IIS (`web.config`) e Domini di Secondo Livello HTTP-Only
-Convertilo utilizza esclusivamente percorsi relativi (`./assets/...`, `./libs/...`) e normalizza automaticamente lo slash finale negli URL di directory: può quindi essere pubblicato senza alcuna modifica sia nella root del server sia in **sottocartelle o applicazioni virtuali annidate su solo protocollo HTTP** (ad esempio `http://serverweb/webapp/convertilo/` oppure `http://serverweb/webapp/convertilo`).
+### 3. Configurazione IIS (`web.config`), Cloudflare Pages/Workers e Domini HTTP-Only
+Convertilo utilizza esclusivamente percorsi relativi (`./assets/...`, `./libs/...`) e normalizza automaticamente lo slash finale negli URL di directory: può quindi essere pubblicato senza alcuna modifica sia nella root del server sia in **sottocartelle o applicazioni virtuali annidate su solo protocollo HTTP** (ad esempio `http://serverweb/webapp/convertilo/` oppure `http://serverweb/webapp/convertilo`), oltre che su **Cloudflare Pages/Workers (piano gratuito, limite 25 MiB/file)** grazie alla compressione di `ffmpeg-core.wasm.bin` (~9,8 MiB).
 
 Il file `web.config` incluso nella root dell'applicazione registra esclusivamente i tipi MIME indispensabili (con `<remove>` preventivo per evitare conflitti di ereditarietà `500.19` nei siti IIS annidati, senza sovrascrivere `<defaultDocument>` né `<httpProtocol>`):
+- `.bin` → `application/octet-stream`
 - `.wasm` → `application/wasm`
 - `.mjs` → `application/javascript`
 - `.mov` → `video/quicktime`
@@ -108,4 +109,4 @@ Il file `web.config` incluso nella root dell'applicazione registra esclusivament
 
 ---
 
-*Versione 2.0 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*
+*Versione 2.2 — Realizzata il 3 dicembre 2026 — Made by Ancucchi*
